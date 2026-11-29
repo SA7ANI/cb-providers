@@ -313,6 +313,15 @@ function getStreams(tmdbId, mediaType = "movie", seasonNum = 1, episodeNum = 1) 
                 "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
                 "Referer": playerRes.referer || "https://net52.cc",
                 "Origin": "https://net52.cc"
+              },
+              behaviorHints: {
+                proxyHeaders: {
+                  request: {
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                    "Referer": playerRes.referer || "https://net52.cc",
+                    "Origin": "https://net52.cc"
+                  }
+                }
               }
             }];
           }
@@ -399,6 +408,15 @@ function getStreams(tmdbId, mediaType = "movie", seasonNum = 1, episodeNum = 1) 
                     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
                     "Referer": playerRes.referer || "https://net52.cc",
                     "Origin": "https://net52.cc"
+                  },
+                  behaviorHints: {
+                    proxyHeaders: {
+                      request: {
+                        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                        "Referer": playerRes.referer || "https://net52.cc",
+                        "Origin": "https://net52.cc"
+                      }
+                    }
                   }
                 }];
               }

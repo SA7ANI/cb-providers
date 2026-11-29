@@ -654,14 +654,22 @@ function getStreams(tmdbId, type, season, episode) {
       const verified = yield Promise.all(flattened.map((s) => __async(this, null, function* () {
         if (!s || !s.url)
           return null;
-        if (s.url.includes("workers.dev")) {
+        if (/\.(?:zip|rar|7z|tar|gz)(?:$|\?)/i.test(s.url))
+          return null;
+        if (s.url.includes("workers.dev") || s.url.includes("googleusercontent.com")) {
           try {
-            const checkRes = yield fetch(s.url, {
-              method: "GET",
-              headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36", "Range": "bytes=0-100" },
-              signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(2500) : void 0
-            });
-            if (checkRes.status === 403 || !checkRes.ok && checkRes.status !== 206) {
+            const checkRes = yield Promise.race([
+              fetch(s.url, {
+                method: "GET",
+                headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36", "Range": "bytes=0-100" },
+                signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(2500) : void 0
+              }),
+              new Promise((r) => setTimeout(() => r(null), 2500))
+            ]);
+            if (!checkRes)
+              return null;
+            const ct = (checkRes.headers && checkRes.headers.get ? checkRes.headers.get("content-type") || "" : "").toLowerCase();
+            if (checkRes.status >= 400 || (!checkRes.ok && checkRes.status !== 206) || ct.includes("text/html") || ct.includes("application/zip") || ct.includes("application/json")) {
               return null;
             }
           } catch (_) {

@@ -493,7 +493,7 @@ typeof module !== _0x2a35f6(149) && module[_0x2a35f6(178)] ? module["exports"] =
           defaultLang: DEFAULT_LANG,
           url: s.url
         });
-        return Object.assign({}, s, {
+        var outObj = Object.assign({}, s, {
           name: card.name,
           title: card.title.replace(/[\r\n]+/g, " "),
           size: (card.size || "").replace(/[\r\n]+/g, " "),
@@ -501,6 +501,12 @@ typeof module !== _0x2a35f6(149) && module[_0x2a35f6(178)] ? module["exports"] =
           quality: card.quality || s.quality,
           provider: PROVIDER_ID
         });
+        if (s.headers && Object.keys(s.headers).length > 0) {
+          outObj.behaviorHints = Object.assign({}, s.behaviorHints || {}, {
+            proxyHeaders: { request: s.headers }
+          });
+        }
+        return outObj;
       }).filter(Boolean);
     });
   }

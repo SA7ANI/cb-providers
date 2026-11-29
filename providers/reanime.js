@@ -812,6 +812,7 @@ function getStreams(tmdbId, mediaType = "tv", season = null, episode = null) {
                 return __spreadProps(__spreadValues({}, card), {
                   url: directDl.url,
                   headers: directDl.headers,
+                  behaviorHints: directDl.headers ? { proxyHeaders: { request: directDl.headers } } : void 0,
                   provider: "reanime",
                   type: "mkv"
                 });

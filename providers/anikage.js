@@ -230,6 +230,14 @@ function getStreams(tmdbId, mediaType, seasonNum = 1, episodeNum = 1) {
                 "User-Agent": DEFAULT_HEADERS["User-Agent"],
                 "Referer": `${ANIKAGE_BASE}/`
               },
+              behaviorHints: {
+                proxyHeaders: {
+                  request: {
+                    "User-Agent": DEFAULT_HEADERS["User-Agent"],
+                    "Referer": `${ANIKAGE_BASE}/`
+                  }
+                }
+              },
               subtitles: subs,
               provider: "anikage"
             });

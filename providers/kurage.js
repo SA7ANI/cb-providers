@@ -419,9 +419,11 @@ function getStreams(tmdbId, mediaType, season, episode) {
             quality: "1080p",
             url: url2
           });
+          const hdrs = __spreadValues(__spreadValues({}, DEFAULT_HEADERS), extraHeaders);
           allStreams.push(__spreadProps(__spreadValues({}, card), {
             url: url2,
-            headers: __spreadValues(__spreadValues({}, DEFAULT_HEADERS), extraHeaders),
+            headers: hdrs,
+            behaviorHints: { proxyHeaders: { request: hdrs } },
             provider: "kurage",
             type: server.sourceType || "mp4"
           }));

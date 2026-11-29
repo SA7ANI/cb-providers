@@ -318,6 +318,7 @@ function getStreams(tmdbId, mediaType, season, episode) {
                                     ...card,
                                     url: masterUrl,
                                     headers: HEADERS,
+                                    behaviorHints: { proxyHeaders: { request: HEADERS } },
                                     subtitles: subtitles,
                                     provider: "anizone"
                                 }]);

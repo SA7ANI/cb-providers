@@ -780,6 +780,15 @@ function getStreams(tmdbId, mediaType, seasonNum = 1, episodeNum = 1) {
                 "Referer": `https://${host}/`,
                 "Origin": `https://${host}`
               },
+              behaviorHints: {
+                proxyHeaders: {
+                  request: {
+                    "User-Agent": DEFAULT_HEADERS["User-Agent"],
+                    "Referer": `https://${host}/`,
+                    "Origin": `https://${host}`
+                  }
+                }
+              },
               subtitles: subtitles.length > 0 ? subtitles : void 0
             }));
           }

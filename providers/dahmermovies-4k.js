@@ -282,11 +282,13 @@ function getStreams(tmdbId, mediaType = "tv", season = 1, episode = 1) {
             server: "DahmerMovies",
             provider: "Dahmermovies-TV"
           });
+          const hdrs = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+          };
           streams.push(Object.assign({}, card, {
             url: s.url,
-            headers: {
-              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-            }
+            headers: hdrs,
+            behaviorHints: { proxyHeaders: { request: hdrs } }
           }));
         }
         if (streams.length > 0)
@@ -294,7 +296,27 @@ function getStreams(tmdbId, mediaType = "tv", season = 1, episode = 1) {
       } catch (_) {
       }
     }
-    return streams;
+    const verified = (yield Promise.all(streams.map((s) => __async(this, null, function* () {
+      if (!s || !s.url || /\.(?:zip|rar|7z|tar|gz)(?:$|\?)/i.test(s.url))
+        return null;
+      if (s.url.includes("workers.dev") && typeof fetch === "function") {
+        try {
+          const checkRes = yield fetch(s.url, {
+            method: "GET",
+            headers: Object.assign({}, s.headers || {}, { "Range": "bytes=0-100" }),
+            signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(2500) : void 0
+          });
+          const ct = (checkRes.headers && checkRes.headers.get ? checkRes.headers.get("content-type") || "" : "").toLowerCase();
+          if (checkRes.status >= 400 || (!checkRes.ok && checkRes.status !== 206) || ct.includes("text/html") || ct.includes("application/json")) {
+            return null;
+          }
+        } catch (_) {
+          return null;
+        }
+      }
+      return s;
+    })))).filter(Boolean);
+    return verified;
   });
 }
 if (typeof module !== "undefined" && module.exports) {

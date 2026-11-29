@@ -24,9 +24,9 @@ const TMDB_API_KEYS = [
   "8265bd1679663a7ea12ac168da84d2e8"
 ];
 if (typeof AbortSignal !== "undefined" && !AbortSignal.timeout) {
-  AbortSignal.timeout = function(ms) {
+  AbortSignal.timeout = function (ms) {
     var controller = new AbortController();
-    setTimeout(function() {
+    setTimeout(function () {
       try {
         controller.abort();
       } catch (_) {

@@ -1031,15 +1031,39 @@ function getStreams(tmdbId, mediaType = "movie", season = null, episode = null) 
           size: formatBytes(link.size),
           url: link.url
         });
-        return __spreadProps(__spreadValues({}, card), {
+        const streamObj = __spreadProps(__spreadValues({}, card), {
           url: link.url,
           size: formatBytes(link.size),
           headers: link.headers || void 0,
           provider: "hdhub4u"
         });
+        if (link.headers && Object.keys(link.headers).length > 0) {
+          streamObj.behaviorHints = { proxyHeaders: { request: link.headers } };
+        }
+        return streamObj;
       });
+      const verifiedStreams = (yield Promise.all(streams.map((s) => __async(this, null, function* () {
+        if (!s || !s.url || /\.(?:zip|rar|7z|tar|gz)(?:$|\?)/i.test(s.url))
+          return null;
+        if (s.url.includes("workers.dev") || s.url.includes("googleusercontent.com")) {
+          try {
+            const checkRes = yield fetch(s.url, {
+              method: "GET",
+              headers: __spreadValues({ "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36", "Range": "bytes=0-100" }, s.headers || {}),
+              signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(2500) : void 0
+            });
+            const ct = (checkRes.headers && checkRes.headers.get ? checkRes.headers.get("content-type") || "" : "").toLowerCase();
+            if (checkRes.status >= 400 || (!checkRes.ok && checkRes.status !== 206) || ct.includes("text/html") || ct.includes("application/json") || ct.includes("application/zip")) {
+              return null;
+            }
+          } catch (_) {
+            return null;
+          }
+        }
+        return s;
+      })))).filter(Boolean);
       const qualityOrder = { "4K": 4, "1080p": 2, "720p": 1, "480p": 0, "Unknown": -2 };
-      return streams.sort((a, b) => (qualityOrder[b.quality] || -3) - (qualityOrder[a.quality] || -3));
+      return verifiedStreams.sort((a, b) => (qualityOrder[b.quality] || -3) - (qualityOrder[a.quality] || -3));
     } catch (error) {
       console.error(`[HDHub4u] Scraping error: ${error.message}`);
       return [];

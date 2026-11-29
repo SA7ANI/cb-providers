@@ -59,7 +59,7 @@ var __async = (__this, __arguments, generator) => {
 };
 var _cheerioRaw = require("cheerio-without-node-native");
 var _cheerio = _cheerioRaw && _cheerioRaw.default && (typeof _cheerioRaw.default.load === "function" || typeof _cheerioRaw.default === "function") ? _cheerioRaw.default : _cheerioRaw;
-var loadHtml = function(h) {
+var loadHtml = function (h) {
   return _cheerio && _cheerio.load ? _cheerio.load(h) : _cheerio ? _cheerio(h) : null;
 };
 var import_cheerio_without_node_native2 = { default: { load: loadHtml }, load: loadHtml };
@@ -192,7 +192,7 @@ function formatCholeCard(opt) {
   if (audio.length)
     nameParts.push(audio[0]);
   if (uniqueLangs.length) {
-    var dualTag = uniqueLangs.find(function(l) {
+    var dualTag = uniqueLangs.find(function (l) {
       return l.indexOf("Dual") !== -1 || l.indexOf("Multi") !== -1;
     });
     if (dualTag)
@@ -687,14 +687,19 @@ function getStreams(tmdbId, mediaType, seasonNum = 1, episodeNum = 1) {
       for (const s of allStreams) {
         if (!s || !s.url)
           continue;
-        if (s.url.includes("workers.dev") || s.url.includes("driveseed.org/zfile") || s.url.includes("driveseed.org/file") || s.url.includes("driveseed.org/wfile")) {
+        if (s.url.startsWith("http%3A") || s.url.startsWith("https%3A")) {
+          try { s.url = decodeURIComponent(s.url); } catch (_) {}
+        }
+        if (/\.(?:zip|rar|7z|tar|gz)(?:$|\?)/i.test(s.url))
+          continue;
+        if (s.url.includes("workers.dev") || s.url.includes("driveseed.org/zfile") || s.url.includes("driveseed.org/file") || s.url.includes("driveseed.org/wfile") || s.url.includes("googleusercontent.com")) {
           try {
             const probe = yield fetch(s.url, {
               headers: { "User-Agent": "Mozilla/5.0", "Range": "bytes=0-100" },
-              signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(2e3) : void 0
+              signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(2500) : void 0
             });
             const ct = (probe.headers.get("content-type") || "").toLowerCase();
-            if (probe.status === 403 || ct.includes("text/html") || !probe.ok && probe.status !== 206) {
+            if (probe.status >= 400 || ct.includes("text/html") || ct.includes("application/json") || ct.includes("application/zip") || (!probe.ok && probe.status !== 206)) {
               continue;
             }
           } catch (_) {
@@ -754,7 +759,7 @@ function processModLink(url, referer, quality, mediaType, episodeNum, details, s
         results.push(...streams.map((s) => {
           let finalUrl = s.url;
           if (finalUrl && (finalUrl.startsWith("http%3A") || finalUrl.startsWith("https%3A"))) {
-            try { finalUrl = decodeURIComponent(finalUrl); } catch (_) {}
+            try { finalUrl = decodeURIComponent(finalUrl); } catch (_) { }
           }
           const card = formatCholeCard({
             provider: "MoviesMod",
