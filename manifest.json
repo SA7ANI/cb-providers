@@ -1237,6 +1237,33 @@
         "mr",
         "pa"
       ]
+    },
+    {
+      "id": "ls2allanimes",
+      "name": "LS2AllAnimes",
+      "description": "Multi-language Anime & Animated Movies in Hindi, Tamil, Telugu, Malayalam, English & Japanese",
+      "version": "1.0.0",
+      "author": "Chole Bhature",
+      "supportedTypes": [
+        "anime",
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/ls2allanimes.js",
+      "enabled": true,
+      "formats": [
+        "mkv",
+        "mp4"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=ls2allanimes.fun&sz=128",
+      "contentLanguage": [
+        "hi",
+        "ta",
+        "te",
+        "ml",
+        "en",
+        "ja"
+      ]
     }
   ],
   "author": "Chole Bhature"
