@@ -659,7 +659,7 @@ function getStreams(tmdbId, type, season, episode) {
             const checkRes = yield fetch(s.url, {
               method: "GET",
               headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36", "Range": "bytes=0-100" },
-              signal: AbortSignal.timeout(2500)
+              signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(2500) : void 0
             });
             if (checkRes.status === 403 || !checkRes.ok && checkRes.status !== 206) {
               return null;

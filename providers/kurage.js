@@ -381,7 +381,7 @@ function getStreams(tmdbId, mediaType, season, episode) {
           "trpc-accept": "application/json",
           "x-trpc-source": "nextjs-react"
         },
-        signal: AbortSignal.timeout(5e3)
+        signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(5e3) : void 0
       };
       const [subRes, dubRes] = yield Promise.allSettled([
         fetchJson(subUrl, fetchOpts),

@@ -266,7 +266,7 @@ function extractRubyM3u8(rubyEmbedUrl) {
           auto: "1",
           referer: "https://toonstream.us/"
         }),
-        signal: AbortSignal.timeout(6e3)
+        signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(6e3) : void 0
       });
       const html = yield res.text();
       const unpacked = unpack(html);

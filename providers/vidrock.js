@@ -340,7 +340,7 @@ function buildStream(_0x54c020, _0x4536c0, _0x3dac81, _0x59316c, _0x49ae21) {
         return null;
       let _0x8be275 = "1080p";
       try {
-        const _0xeef186 = yield fetch(_0xba5a64, { "headers": HEADERS, "skipSizeCheck": !![], signal: AbortSignal.timeout(3e3) });
+        const _0xeef186 = yield fetch(_0xba5a64, { "headers": HEADERS, "skipSizeCheck": !![], signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(3e3) : void 0 });
         if (_0xeef186 && _0xeef186["ok"]) {
           const _0x23892f = parseMasterTopVariant(yield _0xeef186["text"](), _0xba5a64);
           if (_0x23892f) {

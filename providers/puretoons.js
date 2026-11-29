@@ -32,23 +32,6 @@ function httpGet(_0) {
   return __async(this, arguments, function* (url, options = {}) {
     const headers = options.headers || {};
     const timeout = options.timeout || 8e3;
-    if (typeof axios !== "undefined" && axios && axios.get) {
-      try {
-        const res = yield axios.get(url, { headers, timeout });
-        return res.data;
-      } catch (_) {
-      }
-    }
-    if (typeof require === "function") {
-      try {
-        const ax = require("axios");
-        if (ax && ax.get) {
-          const res = yield ax.get(url, { headers, timeout });
-          return res.data;
-        }
-      } catch (_) {
-      }
-    }
     if (typeof fetch === "function") {
       const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
       const timer = controller ? setTimeout(() => controller.abort(), timeout) : null;
@@ -69,7 +52,23 @@ function httpGet(_0) {
       } catch (e) {
         if (timer)
           clearTimeout(timer);
-        throw e;
+      }
+    }
+    if (typeof axios !== "undefined" && axios && axios.get) {
+      try {
+        const res = yield axios.get(url, { headers, timeout });
+        return res.data;
+      } catch (_) {
+      }
+    }
+    if (typeof require === "function") {
+      try {
+        const ax = require("axios");
+        if (ax && ax.get) {
+          const res = yield ax.get(url, { headers, timeout });
+          return res.data;
+        }
+      } catch (_) {
       }
     }
     throw new Error("No HTTP client available");

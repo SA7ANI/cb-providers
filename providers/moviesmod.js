@@ -57,7 +57,12 @@ var __async = (__this, __arguments, generator) => {
     step((generator = generator.apply(__this, __arguments)).next());
   });
 };
-var import_cheerio_without_node_native2 = __toESM(require("cheerio-without-node-native"));
+var _cheerioRaw = require("cheerio-without-node-native");
+var _cheerio = _cheerioRaw && _cheerioRaw.default && (typeof _cheerioRaw.default.load === "function" || typeof _cheerioRaw.default === "function") ? _cheerioRaw.default : _cheerioRaw;
+var loadHtml = function(h) {
+  return _cheerio && _cheerio.load ? _cheerio.load(h) : _cheerio ? _cheerio(h) : null;
+};
+var import_cheerio_without_node_native2 = { default: { load: loadHtml }, load: loadHtml };
 var DOMAINS_URL = "https://cdn.jsdelivr.net/gh/phisher98/TVVVV@main/domains.json";
 var FALLBACK_DOMAIN = "https://moviesmod.meme";
 var TMDB_API_KEY = "1865f43a0549ca50d341dd9ab8b29f49";
@@ -245,7 +250,7 @@ function formatCholeCard(opt) {
     size: size || ""
   };
 }
-var import_cheerio_without_node_native = __toESM(require("cheerio-without-node-native"));
+var import_cheerio_without_node_native = { default: { load: loadHtml }, load: loadHtml };
 var cachedDomain = "https://moviesmod.meme";
 var cachedDomainTs = 0;
 function bypassThenaukriadda(step1Action, sid) {
@@ -316,7 +321,7 @@ function getMainUrl() {
     }
     try {
       const res = yield fetch(DOMAINS_URL, {
-        signal: AbortSignal.timeout(3e3),
+        signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(3e3) : void 0,
         headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" }
       });
       if (res.ok) {
@@ -633,13 +638,13 @@ function getStreams(tmdbId, mediaType, seasonNum = 1, episodeNum = 1) {
       const query = details.title || details.imdbId;
       const searchUrl = mediaType === "movie" ? `${mainUrl.replace(/\/$/, "")}/search/${encodeURIComponent(query)}` : `${mainUrl.replace(/\/$/, "")}/search/${encodeURIComponent(query)} ${seasonNum}`;
       console.log(`[MoviesMod] Searching at: ${searchUrl}`);
-      const searchRes = yield fetch(searchUrl, { headers: __spreadProps(__spreadValues({}, HEADERS), { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" }), cfKiller: true, signal: AbortSignal.timeout(3500) });
+      const searchRes = yield fetch(searchUrl, { headers: __spreadProps(__spreadValues({}, HEADERS), { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" }), cfKiller: true, signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(3500) : void 0 });
       const searchHtml = yield searchRes.text();
       const $search = import_cheerio_without_node_native2.default.load(searchHtml);
       let targetUrl = $search("article a").first().attr("href") || $search("#content_box article a").first().attr("href");
       if (!targetUrl && details.imdbId && details.imdbId !== query) {
         const fallbackQuery = mediaType === "movie" ? `${mainUrl.replace(/\/$/, "")}/search/${encodeURIComponent(details.imdbId)}` : `${mainUrl.replace(/\/$/, "")}/search/${encodeURIComponent(details.imdbId)} ${seasonNum}`;
-        const fallbackRes = yield fetch(fallbackQuery, { headers: __spreadProps(__spreadValues({}, HEADERS), { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" }), cfKiller: true, signal: AbortSignal.timeout(3500) });
+        const fallbackRes = yield fetch(fallbackQuery, { headers: __spreadProps(__spreadValues({}, HEADERS), { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" }), cfKiller: true, signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(3500) : void 0 });
         const fallbackHtml = yield fallbackRes.text();
         const $fallback = import_cheerio_without_node_native2.default.load(fallbackHtml);
         targetUrl = $fallback("article a").first().attr("href") || $fallback("#content_box article a").first().attr("href");
@@ -686,7 +691,7 @@ function getStreams(tmdbId, mediaType, seasonNum = 1, episodeNum = 1) {
           try {
             const probe = yield fetch(s.url, {
               headers: { "User-Agent": "Mozilla/5.0", "Range": "bytes=0-100" },
-              signal: AbortSignal.timeout(2e3)
+              signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(2e3) : void 0
             });
             const ct = (probe.headers.get("content-type") || "").toLowerCase();
             if (probe.status === 403 || ct.includes("text/html") || !probe.ok && probe.status !== 206) {
@@ -747,6 +752,10 @@ function processModLink(url, referer, quality, mediaType, episodeNum, details, s
       if (finalLink && finalLink.includes("driveseed")) {
         const streams = yield extractDriveseedPage(finalLink);
         results.push(...streams.map((s) => {
+          let finalUrl = s.url;
+          if (finalUrl && (finalUrl.startsWith("http%3A") || finalUrl.startsWith("https%3A"))) {
+            try { finalUrl = decodeURIComponent(finalUrl); } catch (_) {}
+          }
           const card = formatCholeCard({
             provider: "MoviesMod",
             title,
@@ -757,10 +766,10 @@ function processModLink(url, referer, quality, mediaType, episodeNum, details, s
             server: s.name || "Driveseed",
             quality: s.quality || quality,
             size: s.size || "",
-            url: s.url
+            url: finalUrl
           });
           return __spreadProps(__spreadValues({}, card), {
-            url: s.url,
+            url: finalUrl,
             provider: "moviesmod"
           });
         }));
