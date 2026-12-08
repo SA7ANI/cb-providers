@@ -23,10 +23,10 @@ const TMDB_API_KEYS = [
   "439c478a771f35c05022f9feabcca01c",
   "8265bd1679663a7ea12ac168da84d2e8"
 ];
-const BASE_URL = "https://puretoons.in";
+const BASE_URL = "https://puretoons.net";
 const HEADERS = {
   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-  "Referer": "https://puretoons.in/"
+  "Referer": "https://puretoons.net/"
 };
 function httpGet(_0) {
   return __async(this, arguments, function* (url, options = {}) {
@@ -339,7 +339,7 @@ function getStreams(tmdbId, mediaType = "tv", season = 1, episode = 1) {
       const streams = [];
       if (destUrl && (destUrl.includes("toonstream") || destUrl.includes("watchanimeworld"))) {
         if (destUrl.includes("toonstream")) {
-          destUrl = destUrl.replace("toonstream.one", "toonstream.us").replace("toonstream.vip", "toonstream.us");
+          destUrl = destUrl.replace(/toonstream\.(?:one|vip|us|love)/gi, "tooniboy.xyz");
         }
         let destHeaders = Object.assign({}, HEADERS);
         if (destUrl.includes("toonstream")) {
@@ -373,7 +373,7 @@ function getStreams(tmdbId, mediaType = "tv", season = 1, episode = 1) {
             const epRegex = new RegExp(`href="(\\/episode\\/[^"]+-${sNum}x${epNum}\\/?)"`, "i");
             const epMatch = seriesHtml.match(epRegex);
             if (epMatch) {
-              destUrl = `https://toonstream.us${epMatch[1]}`;
+              destUrl = `https://tooniboy.xyz${epMatch[1]}`;
             }
           }
         }

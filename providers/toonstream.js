@@ -24,9 +24,9 @@ const TMDB_API_KEYS = [
   "8265bd1679663a7ea12ac168da84d2e8"
 ];
 if (typeof AbortSignal !== "undefined" && !AbortSignal.timeout) {
-  AbortSignal.timeout = function (ms) {
+  AbortSignal.timeout = function(ms) {
     var controller = new AbortController();
-    setTimeout(function () {
+    setTimeout(function() {
       try {
         controller.abort();
       } catch (_) {
@@ -388,22 +388,24 @@ function getStreams(tmdbId, mediaType = "tv", season = 1, episode = 1) {
       if (isTv && targetUrl) {
         let seriesHtml = "";
         try {
-          seriesHtml = yield httpGet(targetUrl, { headers: reqHeaders, timeout: 8e3 });
+          const contentUrl = targetUrl.replace(/^https?:\/\/[^/]+/, "https://tooniboy.xyz");
+          seriesHtml = yield httpGet(contentUrl, { headers: reqHeaders, timeout: 8e3 });
         } catch (_) {
         }
         if (seriesHtml) {
           const epRegex = new RegExp(`href="(\\/episode\\/[^"]+-${sNum}x${epNum}\\/?)"`, "i");
           const epMatch = seriesHtml.match(epRegex);
           if (epMatch) {
-            targetUrl = `${BASE_URL}${epMatch[1]}`;
+            targetUrl = `https://tooniboy.xyz${epMatch[1]}`;
           }
         }
       }
       if (!targetUrl)
         return [];
+      const contentTargetUrl = targetUrl.replace(/^https?:\/\/[^/]+/, "https://tooniboy.xyz");
       let pageHtml = "";
       try {
-        pageHtml = yield httpGet(targetUrl, { headers: reqHeaders, timeout: 8e3 });
+        pageHtml = yield httpGet(contentTargetUrl, { headers: Object.assign({}, reqHeaders, { Referer: `${BASE_URL}/` }), timeout: 8e3 });
       } catch (_) {
         return [];
       }
@@ -428,7 +430,99 @@ function getStreams(tmdbId, mediaType = "tv", season = 1, episode = 1) {
         const rawUrl = m[1].trim();
         if (!rawUrl.startsWith("http") || rawUrl.includes("youtube.com"))
           continue;
-        if (rawUrl.includes("rubystm.com") || rawUrl.includes("streamruby.net")) {
+        if (rawUrl.includes("ravok.buzz") && rawUrl.includes("/video/")) {
+          try {
+            const hashMatch = rawUrl.match(/\/video\/([a-zA-Z0-9]+)/);
+            if (hashMatch) {
+              const hash = hashMatch[1];
+              const zRes = yield fetch(`https://ravok.buzz/player/index.php?data=${hash}&do=getVideo`, {
+                method: "POST",
+                headers: {
+                  "User-Agent": HEADERS["User-Agent"],
+                  "X-Requested-With": "XMLHttpRequest",
+                  "Content-Type": "application/x-www-form-urlencoded",
+                  "Referer": rawUrl
+                },
+                body: `hash=${hash}&r=${encodeURIComponent("https://tooniboy.xyz/")}`,
+                signal: AbortSignal.timeout(6e3)
+              });
+              if (zRes.ok) {
+                const zData = yield zRes.json();
+                const zUrl = zData && (zData.securedLink || zData.videoSource);
+                if (zUrl) {
+                  const cardHls = formatCholeCard({
+                    title: meta.title,
+                    year: meta.year,
+                    season: isTv ? sNum : null,
+                    episode: isTv ? epNum : null,
+                    quality: "1080p",
+                    server: "Ravok [Direct HLS]",
+                    rawText: `${meta.title} 1080p Ravok Direct HLS Hindi Dubbed Multi-Audio`,
+                    provider: "ToonStream"
+                  });
+                  const streamHeaders = {
+                    "User-Agent": HEADERS["User-Agent"],
+                    "Referer": "https://ravok.buzz/"
+                  };
+                  streams.push(Object.assign({}, cardHls, {
+                    url: zUrl,
+                    headers: streamHeaders,
+                    behaviorHints: { proxyHeaders: { request: streamHeaders } }
+                  }));
+                }
+              }
+            }
+          } catch (_) {
+          }
+        } else if (rawUrl.includes("abyssplayer.com") || rawUrl.includes("short.icu")) {
+          try {
+            const cleanUrl = rawUrl.replace("https://short.icu", "https://abyssplayer.com");
+            const abRes = yield fetch(cleanUrl, {
+              headers: { "User-Agent": HEADERS["User-Agent"], "Origin": "https://playhydrax.com", "Referer": "https://playhydrax.com/" },
+              signal: AbortSignal.timeout(6e3)
+            });
+            if (abRes.ok) {
+              const abHtml = yield abRes.text();
+              const mDatas = abHtml.match(/const\s+datas\s*=\s*"([^"]*)"/);
+              if (mDatas && mDatas[1]) {
+                const decRes = yield fetch("https://enc-dec.app/api/dec-abyss", {
+                  method: "POST",
+                  headers: { "User-Agent": HEADERS["User-Agent"], "Content-Type": "application/json" },
+                  body: JSON.stringify({ text: mDatas[1] }),
+                  signal: AbortSignal.timeout(6e3)
+                });
+                if (decRes.ok) {
+                  const decData = yield decRes.json();
+                  const sources = decData && decData.result && decData.result.sources || [];
+                  for (const ds of sources) {
+                    if (!ds.url)
+                      continue;
+                    const cardAb = formatCholeCard({
+                      title: meta.title,
+                      year: meta.year,
+                      season: isTv ? sNum : null,
+                      episode: isTv ? epNum : null,
+                      quality: ds.type || "1080p",
+                      server: "Abyss Player",
+                      rawText: `${meta.title} ${ds.type || "1080p"} Abyss Hindi Dubbed Multi-Audio`,
+                      provider: "ToonStream"
+                    });
+                    const streamHeaders = {
+                      "User-Agent": HEADERS["User-Agent"],
+                      "Referer": "https://playhydrax.com/"
+                    };
+                    streams.push(Object.assign({}, cardAb, {
+                      url: ds.url,
+                      headers: streamHeaders,
+                      behaviorHints: { proxyHeaders: { request: streamHeaders } }
+                    }));
+                  }
+                }
+              }
+            }
+          } catch (_) {
+          }
+        } else if (rawUrl.includes("rubystm.com") || rawUrl.includes("streamruby.net")) {
           const m3u8 = yield extractRubyM3u8(rawUrl);
           if (m3u8 && typeof m3u8 === "string" && (m3u8.includes(".m3u8") || m3u8.includes(".mp4"))) {
             const cardHls = formatCholeCard({

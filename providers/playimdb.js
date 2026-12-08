@@ -418,6 +418,46 @@ typeof module !== "undefined" && module[_0x591515(183)] ? module[_0x591515(183)]
       } catch (e) {
         return [];
       }
+      if (!Array.isArray(rawStreams) || rawStreams.length === 0) {
+        try {
+          var isTv = mediaType === "tv" || mediaType === "series";
+          var embedUrl = isTv ? "https://vaplayer.ru/embed/tv/" + tmdbId + "/" + (season || 1) + "/" + (episode || 1) : "https://vaplayer.ru/embed/movie/" + tmdbId;
+          var embRes = yield fetch(embedUrl, {
+            headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36", "Referer": "https://vaplayer.ru/" },
+            signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(8e3) : void 0
+          });
+          if (embRes && embRes.ok) {
+            var embHtml = yield embRes.text();
+            var hostMatches = embHtml.match(/https?:\/\/(?:nxsha\.space|www\.vidy\.st|vidy\.st|embed\.vidrift\.net|vidnest\.pro|vidfast\.vc|vidcore\.net|vidrock\.net|primesrc\.me)[^\s"'`<>\\]+/gi) || [];
+            var seenEmbeds = {};
+            rawStreams = [];
+            for (var hi = 0; hi < hostMatches.length; hi++) {
+              var templateUrl = hostMatches[hi];
+              var resolvedUrl = templateUrl.replace(/\$\{id\}/g, String(tmdbId)).replace(/\$\{s\}/g, String(season || 1)).replace(/\$\{e\}/g, String(episode || 1)).replace(/\$\{lang\}/g, "en").replace(/\$\{extra\}/g, "");
+              if (resolvedUrl.includes("${") || seenEmbeds[resolvedUrl])
+                continue;
+              if (isTv && !resolvedUrl.includes("/tv/"))
+                continue;
+              if (!isTv && resolvedUrl.includes("/tv/"))
+                continue;
+              seenEmbeds[resolvedUrl] = true;
+              var srvName = "Server " + (rawStreams.length + 1);
+              try {
+                srvName = new URL(resolvedUrl).hostname.replace(/^www\./, "");
+              } catch (_) {
+              }
+              rawStreams.push({
+                name: "PlayIMDb [" + srvName + "]",
+                title: (mediaInfo.title || "Stream") + " (" + srvName + ")",
+                url: resolvedUrl,
+                quality: "1080p",
+                headers: { "Referer": "https://vaplayer.ru/", "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" }
+              });
+            }
+          }
+        } catch (_) {
+        }
+      }
       if (!Array.isArray(rawStreams) || rawStreams.length === 0)
         return [];
       return rawStreams.map(function(s) {

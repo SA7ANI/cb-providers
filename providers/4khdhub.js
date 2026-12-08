@@ -669,7 +669,7 @@ function getStreams(tmdbId, type, season, episode) {
             if (!checkRes)
               return null;
             const ct = (checkRes.headers && checkRes.headers.get ? checkRes.headers.get("content-type") || "" : "").toLowerCase();
-            if (checkRes.status >= 400 || (!checkRes.ok && checkRes.status !== 206) || ct.includes("text/html") || ct.includes("application/zip") || ct.includes("application/json")) {
+            if (checkRes.status >= 400 || !checkRes.ok && checkRes.status !== 206 || ct.includes("text/html") || ct.includes("application/zip") || ct.includes("application/json")) {
               return null;
             }
           } catch (_) {

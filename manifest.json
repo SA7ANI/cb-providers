@@ -830,6 +830,67 @@
         "Hindi",
         "MP4"
       ]
+    },
+    {
+      "id": "hdplay4u",
+      "name": "HDPlay4u",
+      "description": "Direct HLS streams for Movies & TV Series from HDPlay4u",
+      "version": "1.0.0",
+      "author": "Chole Bhature",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/hdplay4u.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=hdplay4u.tv&sz=128",
+      "contentLanguage": [
+        "en",
+        "hi"
+      ],
+      "category": "general",
+      "maxResolution": "4K",
+      "tags": [
+        "Nuvio",
+        "4K",
+        "Hindi",
+        "English",
+        "M3U8"
+      ]
+    },
+    {
+      "id": "anikoto",
+      "name": "Anikoto",
+      "description": "Anime streaming in Sub & Dub HD from Anikoto",
+      "version": "1.0.0",
+      "author": "Chole Bhature",
+      "supportedTypes": [
+        "anime",
+        "tv",
+        "movie"
+      ],
+      "filename": "providers/anikoto.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=anikoto.net&sz=128",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ],
+      "category": "anime",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "Anime",
+        "Sub",
+        "Dub",
+        "M3U8"
+      ]
     }
   ],
   "scrapers": [
@@ -1453,6 +1514,67 @@
         "ml",
         "en",
         "ja"
+      ]
+    },
+    {
+      "id": "hdplay4u",
+      "name": "HDPlay4u",
+      "description": "Direct HLS streams for Movies & TV Series from HDPlay4u",
+      "version": "1.0.0",
+      "author": "Chole Bhature",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/hdplay4u.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=hdplay4u.tv&sz=128",
+      "contentLanguage": [
+        "en",
+        "hi"
+      ],
+      "category": "general",
+      "maxResolution": "4K",
+      "tags": [
+        "Nuvio",
+        "4K",
+        "Hindi",
+        "English",
+        "M3U8"
+      ]
+    },
+    {
+      "id": "anikoto",
+      "name": "Anikoto",
+      "description": "Anime streaming in Sub & Dub HD from Anikoto",
+      "version": "1.0.0",
+      "author": "Chole Bhature",
+      "supportedTypes": [
+        "anime",
+        "tv",
+        "movie"
+      ],
+      "filename": "providers/anikoto.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=anikoto.net&sz=128",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ],
+      "category": "anime",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "Anime",
+        "Sub",
+        "Dub",
+        "M3U8"
       ]
     }
   ],

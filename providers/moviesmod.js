@@ -59,7 +59,7 @@ var __async = (__this, __arguments, generator) => {
 };
 var _cheerioRaw = require("cheerio-without-node-native");
 var _cheerio = _cheerioRaw && _cheerioRaw.default && (typeof _cheerioRaw.default.load === "function" || typeof _cheerioRaw.default === "function") ? _cheerioRaw.default : _cheerioRaw;
-var loadHtml = function (h) {
+var loadHtml = function(h) {
   return _cheerio && _cheerio.load ? _cheerio.load(h) : _cheerio ? _cheerio(h) : null;
 };
 var import_cheerio_without_node_native2 = { default: { load: loadHtml }, load: loadHtml };
@@ -192,7 +192,7 @@ function formatCholeCard(opt) {
   if (audio.length)
     nameParts.push(audio[0]);
   if (uniqueLangs.length) {
-    var dualTag = uniqueLangs.find(function (l) {
+    var dualTag = uniqueLangs.find(function(l) {
       return l.indexOf("Dual") !== -1 || l.indexOf("Multi") !== -1;
     });
     if (dualTag)
@@ -477,13 +477,22 @@ function extractVideoSeed(finallink) {
 function instantLink(url) {
   return __async(this, null, function* () {
     try {
-      if (url.includes("cdn.video-gen.xyz")) {
+      if (url.includes("video-gen.xyz")) {
         const res = yield fetch(url, { headers: HEADERS, redirect: "follow" });
         if (res.url && res.url.includes("url=")) {
-          const redirected = res.url.split("url=")[1];
-          if (redirected && !redirected.includes("?url="))
-            return redirected;
-          return yield extractVideoSeed(redirected);
+          try {
+            const u = new URL(res.url);
+            const target = u.searchParams.get("url");
+            if (target && !target.includes("?url="))
+              return target;
+            if (target)
+              return yield extractVideoSeed(target);
+          } catch (_) {
+            const redirected = decodeURIComponent(res.url.split("url=")[1].split("&")[0]);
+            if (redirected && !redirected.includes("?url="))
+              return redirected;
+            return yield extractVideoSeed(redirected);
+          }
         }
       }
       if (url.includes("?url=")) {
@@ -688,7 +697,10 @@ function getStreams(tmdbId, mediaType, seasonNum = 1, episodeNum = 1) {
         if (!s || !s.url)
           continue;
         if (s.url.startsWith("http%3A") || s.url.startsWith("https%3A")) {
-          try { s.url = decodeURIComponent(s.url); } catch (_) {}
+          try {
+            s.url = decodeURIComponent(s.url);
+          } catch (_) {
+          }
         }
         if (/\.(?:zip|rar|7z|tar|gz)(?:$|\?)/i.test(s.url))
           continue;
@@ -699,7 +711,7 @@ function getStreams(tmdbId, mediaType, seasonNum = 1, episodeNum = 1) {
               signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(2500) : void 0
             });
             const ct = (probe.headers.get("content-type") || "").toLowerCase();
-            if (probe.status >= 400 || ct.includes("text/html") || ct.includes("application/json") || ct.includes("application/zip") || (!probe.ok && probe.status !== 206)) {
+            if (probe.status >= 400 || ct.includes("text/html") || ct.includes("application/json") || ct.includes("application/zip") || !probe.ok && probe.status !== 206) {
               continue;
             }
           } catch (_) {
@@ -759,7 +771,10 @@ function processModLink(url, referer, quality, mediaType, episodeNum, details, s
         results.push(...streams.map((s) => {
           let finalUrl = s.url;
           if (finalUrl && (finalUrl.startsWith("http%3A") || finalUrl.startsWith("https%3A"))) {
-            try { finalUrl = decodeURIComponent(finalUrl); } catch (_) { }
+            try {
+              finalUrl = decodeURIComponent(finalUrl);
+            } catch (_) {
+            }
           }
           const card = formatCholeCard({
             provider: "MoviesMod",

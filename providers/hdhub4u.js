@@ -259,7 +259,7 @@ function formatCholeCard(opt) {
 }
 var TMDB_API_KEY = "1865f43a0549ca50d341dd9ab8b29f49";
 var TMDB_BASE_URL = "https://api.tmdb.org/3";
-var MAIN_URL = "https://new7.hdhub4u.cl";
+var MAIN_URL = "https://new17.hdhub4u.cl";
 var DOMAINS_URL = "https://cdn.jsdelivr.net/gh/phisher98/TVVVV@main/domains.json";
 var DOMAIN_CACHE_TTL = 4 * 60 * 60 * 1e3;
 var HEADERS = {
@@ -490,7 +490,7 @@ var import_crypto_js = null;
 function getRedirectLinks(url) {
   return __async(this, null, function* () {
     try {
-      const response = yield fetch(url, { headers: HEADERS });
+      const response = yield fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(5e3) });
       if (!response.ok)
         throw new Error(`HTTP ${response.status}: ${response.statusText}`);
       const doc = yield response.text();
@@ -520,7 +520,7 @@ function getRedirectLinks(url) {
       const data = atob(jsonObject.data || "").trim();
       const wpHttp = (jsonObject.blog_url || "").trim();
       if (wpHttp && data) {
-        const directLinkResponse = yield fetch(`${wpHttp}?re=${data}`, { headers: HEADERS });
+        const directLinkResponse = yield fetch(`${wpHttp}?re=${data}`, { headers: HEADERS, signal: AbortSignal.timeout(5e3) });
         const html = yield directLinkResponse.text();
         const $ = import_cheerio_without_node_native.default.load(html);
         return ($("body").text() || html).trim();
@@ -645,8 +645,8 @@ function hubCloudExtractor(url, referer) {
   return __async(this, null, function* () {
     var _a;
     try {
-      let currentUrl = url.replace(/hubcloud\.(ink|dad|cx|lol|top|rocks|site|buzz)/gi, "hubcloud.ist");
-      const pageResponse = yield fetch(currentUrl, { headers: __spreadProps2(__spreadValues2({}, HEADERS), { Referer: referer }) });
+      let currentUrl = url.replace(/hubcloud\.(ink|dad|cx|lol|top|rocks|site|buzz|ist)/gi, "hubcloud.mov");
+      const pageResponse = yield fetch(currentUrl, { headers: __spreadProps2(__spreadValues2({}, HEADERS), { Referer: referer }), signal: AbortSignal.timeout(6e3) });
       let pageData = yield pageResponse.text();
       let finalUrl = currentUrl;
       if (!currentUrl.includes("hubcloud.php")) {
@@ -666,7 +666,7 @@ function hubCloudExtractor(url, referer) {
             nextHref = `${urlObj.protocol}//${urlObj.hostname}/${nextHref.replace(/^\//, "")}`;
           }
           finalUrl = nextHref;
-          const secondResponse = yield fetch(finalUrl, { headers: __spreadProps2(__spreadValues2({}, HEADERS), { Referer: currentUrl }) });
+          const secondResponse = yield fetch(finalUrl, { headers: __spreadProps2(__spreadValues2({}, HEADERS), { Referer: currentUrl }), signal: AbortSignal.timeout(6e3) });
           pageData = yield secondResponse.text();
         }
       }
@@ -739,7 +739,7 @@ function hubCloudExtractor(url, referer) {
 function hubCdnExtractor(url, referer) {
   return __async(this, null, function* () {
     try {
-      const response = yield fetch(url, { headers: __spreadProps2(__spreadValues2({}, HEADERS), { Referer: referer }) });
+      const response = yield fetch(url, { headers: __spreadProps2(__spreadValues2({}, HEADERS), { Referer: referer }), signal: AbortSignal.timeout(6e3) });
       const data = yield response.text();
       const $ = import_cheerio_without_node_native.default.load(data);
       let scriptContent = "";
@@ -816,7 +816,7 @@ function loadExtractor(_0) {
       if (hostname.includes("hdstream4u"))
         return [{ source: "HdStream4u", quality: 1080, url }];
       if (hostname.includes("hubdrive")) {
-        const res = yield fetch(url, { headers: __spreadProps2(__spreadValues2({}, HEADERS), { Referer: referer }) });
+        const res = yield fetch(url, { headers: __spreadProps2(__spreadValues2({}, HEADERS), { Referer: referer }), signal: AbortSignal.timeout(5e3) });
         const data = yield res.text();
         const href = import_cheerio_without_node_native.default.load(data)(".btn.btn-primary.btn-user.btn-success1.m-1").attr("href");
         if (href)
@@ -985,6 +985,7 @@ function getStreams(tmdbId, mediaType = "movie", season = null, episode = null) 
   return __async(this, null, function* () {
     console.log(`[HDHub4u] Fetching streams for TMDB ID: ${tmdbId}, Type: ${mediaType}`);
     try {
+      yield getCurrentDomain();
       const mediaInfo = yield getTMDBDetails(tmdbId, mediaType);
       console.log(`[HDHub4u] TMDB Info: "${mediaInfo.title}" (${mediaInfo.year || "N/A"})`);
       const searchQuery = mediaType === "tv" && season ? `${mediaInfo.title} Season ${season}` : mediaInfo.title;
@@ -1050,10 +1051,10 @@ function getStreams(tmdbId, mediaType = "movie", season = null, episode = null) 
             const checkRes = yield fetch(s.url, {
               method: "GET",
               headers: __spreadValues({ "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36", "Range": "bytes=0-100" }, s.headers || {}),
-              signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(2500) : void 0
+              signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(6e3) : void 0
             });
             const ct = (checkRes.headers && checkRes.headers.get ? checkRes.headers.get("content-type") || "" : "").toLowerCase();
-            if (checkRes.status >= 400 || (!checkRes.ok && checkRes.status !== 206) || ct.includes("text/html") || ct.includes("application/json") || ct.includes("application/zip")) {
+            if (checkRes.status >= 400 || !checkRes.ok && checkRes.status !== 206 || ct.includes("text/html") || ct.includes("application/json") || ct.includes("application/zip")) {
               return null;
             }
           } catch (_) {

@@ -91,7 +91,7 @@ if (typeof AbortSignal !== "undefined" && !AbortSignal.timeout) {
 var TMDB_API_KEY = "1865f43a0549ca50d341dd9ab8b29f49";
 var TMDB_BASE_URL = "https://api.tmdb.org/3";
 var DOMAINS_URL = "https://cdn.jsdelivr.net/gh/phisher98/TVVVV@main/domains.json";
-var MAIN_URL = "https://new1.vegamovies.lease";
+var MAIN_URL = "https://vegamoviez.cv";
 var DOMAIN_CACHE_TTL = 4 * 60 * 60 * 1e3;
 var domainCacheTimestamp = 0;
 var HEADERS = {
@@ -111,7 +111,15 @@ function fetchAndUpdateDomain() {
       if (response.ok) {
         const data = yield response.json();
         if (data && data.vegamovies) {
-          MAIN_URL = data.vegamovies;
+          let candidate = data.vegamovies;
+          try {
+            const probe = yield fetch(candidate, { method: "HEAD", headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(2500) });
+            if (!probe.ok && probe.status >= 400)
+              throw new Error("unreachable");
+            MAIN_URL = candidate;
+          } catch (_) {
+            MAIN_URL = "https://vegamoviez.cv";
+          }
           HEADERS.Referer = `${MAIN_URL}/`;
           domainCacheTimestamp = now;
         }
@@ -362,7 +370,7 @@ function resolveVegaLink(linkUrl, referer) {
           const fh = yield fr.text();
           const dlBtnMatch = fh.match(/href=["'](dl\.php\?code=[^"']+)["']/i);
           if (dlBtnMatch) {
-            const finalDlUrl = `https://fast-dl.one/dl/${dlBtnMatch[1]}`;
+            const finalDlUrl = `${new URL(linkUrl).origin}/dl/${dlBtnMatch[1]}`;
             const finalRes = yield fetch(finalDlUrl, {
               headers: __spreadProps(__spreadValues({}, HEADERS), { Referer: linkUrl }),
               redirect: "manual"
@@ -372,7 +380,7 @@ function resolveVegaLink(linkUrl, referer) {
               return loc;
             }
           }
-          const m = fh.match(/var\s+reurl\s*=\s*["']([^"']+)["']/i);
+          const m = fh.match(/var\s+(?:reurl|url)\s*=\s*["']([^"']+)["']/i);
           if (m) {
             let direct = m[1];
             if (direct.includes("link=")) {
@@ -394,7 +402,7 @@ function resolveVegaLink(linkUrl, referer) {
           return `https://pixeldrain.com/api/file/${idMatch[1]}`;
         }
       } else if (linkUrl.includes("hubcloud")) {
-        let currentUrl = linkUrl.replace(/hubcloud\.(ink|dad|cx|lol|top|rocks|site|buzz)/gi, "hubcloud.ist");
+        let currentUrl = linkUrl.replace(/hubcloud\.(ink|dad|cx|lol|top|rocks|site|buzz|ist)/gi, "hubcloud.mov");
         const hr = yield fetch(currentUrl, {
           headers: __spreadProps(__spreadValues({}, HEADERS), { Referer: referer }),
           signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(4e3) : void 0

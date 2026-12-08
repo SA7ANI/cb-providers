@@ -75,15 +75,52 @@ async function extractMovieStreams(pageUrl, mediaInfo) {
     const html = res.text || (typeof res.data === 'string' ? res.data : '');
     const $ = loadCheerio(html);
     const streams = [];
+    const baseOrigin = new URL(pageUrl).origin;
 
+    const rawServers = [];
     $('[data-url]').each((i, el) => {
         const url = $(el).attr('data-url');
         const name = $(el).attr('data-name') || $(el).text().trim() || `Server ${i + 1}`;
-        if (url && url.startsWith('http')) {
+        if (url) {
+            const fullUrl = url.startsWith('http') ? url : `${baseOrigin}${url.startsWith('/') ? '' : '/'}${url}`;
+            rawServers.push({ url: fullUrl, name });
+        }
+    });
+
+    for (const srv of rawServers) {
+        if (srv.url.includes('/embed/rf/')) {
+            try {
+                const embRes = await httpGet(srv.url, {
+                    headers: {
+                        'Referer': pageUrl,
+                        'Sec-Fetch-Dest': 'iframe',
+                        'Sec-Fetch-Mode': 'navigate',
+                        'Sec-Fetch-Site': 'same-origin'
+                    }
+                });
+                const embHtml = embRes.text || (typeof embRes.data === 'string' ? embRes.data : '');
+                const urlMatches = embHtml.match(/https?:\/\/(?:vidcore\.io|www\.vidy\.st|vidy\.st|vsembed\.ru|vidfast\.vc|vidup\.to|vidnext\.pro|vidnest\.fun|vidrock\.to)[^\s"'<>\\]+/gi) || [];
+                const uniqueUrls = [...new Set(urlMatches.map(u => u.replace(/\\u0026/g, '&')))];
+                uniqueUrls.forEach((u, idx) => {
+                    const hostName = new URL(u).hostname.replace(/^www\./, '');
+                    streams.push({
+                        name: `RedFlix [${hostName}]`,
+                        title: `RedFlix - ${mediaInfo.title} (${hostName})`,
+                        url: u,
+                        quality: '1080p',
+                        headers: {
+                            'Referer': baseOrigin + '/',
+                            'User-Agent': DEFAULT_HEADERS['User-Agent']
+                        },
+                        provider: 'redflix'
+                    });
+                });
+            } catch (_) {}
+        } else if (srv.url.startsWith('http')) {
             streams.push({
-                name: `RedFlix [${name}]`,
-                title: `RedFlix - ${mediaInfo.title} (${name})`,
-                url: url,
+                name: `RedFlix [${srv.name}]`,
+                title: `RedFlix - ${mediaInfo.title} (${srv.name})`,
+                url: srv.url,
                 quality: '1080p',
                 headers: {
                     'Referer': pageUrl,
@@ -92,7 +129,7 @@ async function extractMovieStreams(pageUrl, mediaInfo) {
                 provider: 'redflix'
             });
         }
-    });
+    }
 
     return streams;
 }

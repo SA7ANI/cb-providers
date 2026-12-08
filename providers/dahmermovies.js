@@ -303,10 +303,10 @@ function getStreams(tmdbId, mediaType = "movie", season = 1, episode = 1) {
           const checkRes = yield fetch(s.url, {
             method: "GET",
             headers: Object.assign({}, s.headers || {}, { "Range": "bytes=0-100" }),
-            signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(2500) : void 0
+            signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(4500) : void 0
           });
           const ct = (checkRes.headers && checkRes.headers.get ? checkRes.headers.get("content-type") || "" : "").toLowerCase();
-          if (checkRes.status >= 400 || (!checkRes.ok && checkRes.status !== 206) || ct.includes("text/html") || ct.includes("application/json")) {
+          if (checkRes.status >= 400 || !checkRes.ok && checkRes.status !== 206 || ct.includes("text/html") || ct.includes("application/json")) {
             return null;
           }
         } catch (_) {

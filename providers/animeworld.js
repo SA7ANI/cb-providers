@@ -402,7 +402,8 @@ function getStreams(tmdbId, mediaType = "tv", season = 1, episode = 1) {
           streamSources.push({
             url: ifr,
             server: "Zephyrix Player",
-            lang: "Multi-Audio"
+            lang: "Multi-Audio",
+            isZephyrix: true
           });
         }
       }
@@ -444,6 +445,60 @@ function getStreams(tmdbId, mediaType = "tv", season = 1, episode = 1) {
       const finalStreams = [];
       const seen = /* @__PURE__ */ new Set();
       for (const src of streamSources) {
+        if (src.isZephyrix) {
+          try {
+            const hashMatch = src.url.match(/\/video\/([a-zA-Z0-9]+)/);
+            if (hashMatch) {
+              const hash = hashMatch[1];
+              const zRes = yield fetch(`https://play.zephyrix.org/player/index.php?data=${hash}&do=getVideo`, {
+                method: "POST",
+                headers: {
+                  "User-Agent": DEFAULT_HEADERS["User-Agent"],
+                  "X-Requested-With": "XMLHttpRequest",
+                  "Content-Type": "application/x-www-form-urlencoded",
+                  "Referer": src.url
+                },
+                body: `hash=${hash}&r=${encodeURIComponent(BASE_URL + "/")}`
+              });
+              if (zRes.ok) {
+                const zData = yield zRes.json();
+                const zUrl = zData && (zData.securedLink || zData.videoSource);
+                if (zUrl && !seen.has(zUrl)) {
+                  seen.add(zUrl);
+                  const card = formatCholeCard({
+                    provider: "AnimeWorld",
+                    title: mediaInfo.title,
+                    year: mediaInfo.year,
+                    season: isSeries ? s : null,
+                    episode: isSeries ? e : null,
+                    server: src.server,
+                    quality: "1080p",
+                    defaultLang: src.lang
+                  });
+                  const zHeaders = {
+                    "Referer": "https://play.zephyrix.org/",
+                    "User-Agent": DEFAULT_HEADERS["User-Agent"]
+                  };
+                  finalStreams.push({
+                    name: card.name,
+                    title: card.title,
+                    quality: card.quality,
+                    url: zUrl,
+                    headers: zHeaders,
+                    behaviorHints: {
+                      proxyHeaders: {
+                        request: zHeaders
+                      }
+                    },
+                    type: zUrl.includes(".m3u8") ? "m3u8" : "mp4",
+                    provider: "animeworld"
+                  });
+                }
+              }
+            }
+          } catch (_) {
+          }
+        }
         if (src.isAbyss) {
           const decSources = yield decodeAbyssSources(src.url);
           if (decSources.length > 0) {
