@@ -24,6 +24,13 @@
       "contentLanguage": [
         "en",
         "hi"
+      ],
+      "category": "general",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "MP4",
+        "M3U8"
       ]
     },
     {
@@ -46,6 +53,14 @@
       "contentLanguage": [
         "en",
         "hi"
+      ],
+      "category": "general",
+      "maxResolution": "4K",
+      "tags": [
+        "Nuvio",
+        "4K",
+        "MP4",
+        "M3U8"
       ]
     },
     {
@@ -68,6 +83,13 @@
       "contentLanguage": [
         "en",
         "hi"
+      ],
+      "category": "general",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "MP4",
+        "M3U8"
       ]
     },
     {
@@ -90,6 +112,13 @@
       "contentLanguage": [
         "en",
         "hi"
+      ],
+      "category": "general",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "MP4",
+        "M3U8"
       ]
     },
     {
@@ -112,6 +141,13 @@
       "contentLanguage": [
         "en",
         "hi"
+      ],
+      "category": "general",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "MP4",
+        "M3U8"
       ]
     },
     {
@@ -133,6 +169,13 @@
       "logo": "",
       "contentLanguage": [
         "en"
+      ],
+      "category": "general",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "MP4",
+        "M3U8"
       ]
     },
     {
@@ -156,6 +199,14 @@
       "contentLanguage": [
         "ja",
         "en"
+      ],
+      "category": "anime",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "Anime",
+        "MP4",
+        "M3U8"
       ]
     },
     {
@@ -179,6 +230,14 @@
       "contentLanguage": [
         "ja",
         "en"
+      ],
+      "category": "anime",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "Anime",
+        "MP4",
+        "M3U8"
       ]
     },
     {
@@ -201,6 +260,14 @@
       "contentLanguage": [
         "en",
         "hi"
+      ],
+      "category": "regional",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "Regional",
+        "MP4",
+        "M3U8"
       ]
     },
     {
@@ -221,6 +288,13 @@
       "logo": "https://image.similarpng.com/file/similarpng/very-thumbnail/2021/05/Letter-D-logo-design-template-with-geometric-shape-style-on-transparent-background-PNG.png",
       "contentLanguage": [
         "en"
+      ],
+      "category": "general",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "MP4",
+        "M3U8"
       ]
     },
     {
@@ -241,6 +315,13 @@
       "logo": "",
       "contentLanguage": [
         "en"
+      ],
+      "category": "general",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "MP4",
+        "M3U8"
       ]
     },
     {
@@ -263,6 +344,13 @@
       "contentLanguage": [
         "en",
         "hi"
+      ],
+      "category": "general",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "MP4",
+        "M3U8"
       ]
     },
     {
@@ -285,6 +373,13 @@
       "contentLanguage": [
         "en",
         "hi"
+      ],
+      "category": "general",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "MP4",
+        "M3U8"
       ]
     },
     {
@@ -306,6 +401,14 @@
       "logo": "",
       "contentLanguage": [
         "fr"
+      ],
+      "category": "regional",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "Regional",
+        "MP4",
+        "M3U8"
       ]
     },
     {
@@ -328,6 +431,13 @@
       "contentLanguage": [
         "en",
         "hi"
+      ],
+      "category": "general",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "MP4",
+        "M3U8"
       ]
     },
     {
@@ -349,6 +459,14 @@
       "logo": "",
       "contentLanguage": [
         "en"
+      ],
+      "category": "anime",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "Cartoon",
+        "MP4",
+        "M3U8"
       ]
     },
     {
@@ -371,6 +489,14 @@
       "contentLanguage": [
         "en",
         "hi"
+      ],
+      "category": "general",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "Torrent",
+        "MP4",
+        "M3U8"
       ]
     },
     {
@@ -392,6 +518,13 @@
       "logo": "",
       "contentLanguage": [
         "en"
+      ],
+      "category": "general",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "MP4",
+        "M3U8"
       ]
     },
     {
@@ -415,6 +548,14 @@
       "contentLanguage": [
         "ja",
         "en"
+      ],
+      "category": "anime",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "Anime",
+        "MP4",
+        "M3U8"
       ]
     },
     {
@@ -438,6 +579,14 @@
       "contentLanguage": [
         "ja",
         "en"
+      ],
+      "category": "anime",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "Anime",
+        "MP4",
+        "M3U8"
       ]
     },
     {
@@ -461,6 +610,14 @@
       "contentLanguage": [
         "ja",
         "en"
+      ],
+      "category": "anime",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "Anime",
+        "MP4",
+        "M3U8"
       ]
     },
     {
@@ -483,6 +640,13 @@
       "contentLanguage": [
         "ja",
         "en"
+      ],
+      "category": "anime",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "Anime",
+        "M3U8"
       ]
     },
     {
@@ -504,6 +668,13 @@
       "contentLanguage": [
         "en",
         "ja"
+      ],
+      "category": "anime",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "Anime",
+        "M3U8"
       ]
     },
     {
@@ -526,6 +697,13 @@
       "contentLanguage": [
         "en",
         "hi"
+      ],
+      "category": "general",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "M3U8",
+        "MP4"
       ]
     },
     {
@@ -549,6 +727,14 @@
         "en",
         "hi",
         "ja"
+      ],
+      "category": "anime",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "Cartoon",
+        "M3U8",
+        "MP4"
       ]
     },
     {
@@ -571,6 +757,14 @@
       "contentLanguage": [
         "hi",
         "en"
+      ],
+      "category": "anime",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "Cartoon",
+        "M3U8",
+        "MP4"
       ]
     },
     {
@@ -597,6 +791,13 @@
         "bn",
         "mr",
         "pa"
+      ],
+      "category": "regional",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "Regional",
+        "MP4"
       ]
     }
   ],
