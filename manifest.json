@@ -26,9 +26,11 @@
         "hi"
       ],
       "category": "general",
-      "maxResolution": "1080p",
+      "maxResolution": "4K",
       "tags": [
         "Nuvio",
+        "4K",
+        "Hindi",
         "MP4",
         "M3U8"
       ]
@@ -59,6 +61,7 @@
       "tags": [
         "Nuvio",
         "4K",
+        "Hindi",
         "MP4",
         "M3U8"
       ]
@@ -85,9 +88,11 @@
         "hi"
       ],
       "category": "general",
-      "maxResolution": "1080p",
+      "maxResolution": "4K",
       "tags": [
         "Nuvio",
+        "4K",
+        "Hindi",
         "MP4",
         "M3U8"
       ]
@@ -114,9 +119,11 @@
         "hi"
       ],
       "category": "general",
-      "maxResolution": "1080p",
+      "maxResolution": "4K",
       "tags": [
         "Nuvio",
+        "4K",
+        "Hindi",
         "MP4",
         "M3U8"
       ]
@@ -146,6 +153,7 @@
       "maxResolution": "1080p",
       "tags": [
         "Nuvio",
+        "Hindi",
         "MP4",
         "M3U8"
       ]
@@ -205,6 +213,7 @@
       "tags": [
         "Nuvio",
         "Anime",
+        "Subtitles",
         "MP4",
         "M3U8"
       ]
@@ -236,6 +245,7 @@
       "tags": [
         "Nuvio",
         "Anime",
+        "Subtitles",
         "MP4",
         "M3U8"
       ]
@@ -266,6 +276,7 @@
       "tags": [
         "Nuvio",
         "Regional",
+        "Hindi",
         "MP4",
         "M3U8"
       ]
@@ -290,9 +301,10 @@
         "en"
       ],
       "category": "general",
-      "maxResolution": "1080p",
+      "maxResolution": "4K",
       "tags": [
         "Nuvio",
+        "4K",
         "MP4",
         "M3U8"
       ]
@@ -317,9 +329,10 @@
         "en"
       ],
       "category": "general",
-      "maxResolution": "1080p",
+      "maxResolution": "4K",
       "tags": [
         "Nuvio",
+        "4K",
         "MP4",
         "M3U8"
       ]
@@ -349,6 +362,7 @@
       "maxResolution": "1080p",
       "tags": [
         "Nuvio",
+        "Hindi",
         "MP4",
         "M3U8"
       ]
@@ -375,9 +389,11 @@
         "hi"
       ],
       "category": "general",
-      "maxResolution": "1080p",
+      "maxResolution": "4K",
       "tags": [
         "Nuvio",
+        "4K",
+        "Hindi",
         "MP4",
         "M3U8"
       ]
@@ -465,6 +481,7 @@
       "tags": [
         "Nuvio",
         "Cartoon",
+        "Subtitles",
         "MP4",
         "M3U8"
       ]
@@ -491,9 +508,10 @@
         "hi"
       ],
       "category": "general",
-      "maxResolution": "1080p",
+      "maxResolution": "4K",
       "tags": [
         "Nuvio",
+        "4K",
         "Torrent",
         "MP4",
         "M3U8"
@@ -554,6 +572,7 @@
       "tags": [
         "Nuvio",
         "Anime",
+        "Subtitles",
         "MP4",
         "M3U8"
       ]
@@ -585,6 +604,7 @@
       "tags": [
         "Nuvio",
         "Anime",
+        "Subtitles",
         "MP4",
         "M3U8"
       ]
@@ -616,6 +636,8 @@
       "tags": [
         "Nuvio",
         "Anime",
+        "Subtitles",
+        "Hindi",
         "MP4",
         "M3U8"
       ]
@@ -646,6 +668,7 @@
       "tags": [
         "Nuvio",
         "Anime",
+        "Subtitles",
         "M3U8"
       ]
     },
@@ -674,6 +697,7 @@
       "tags": [
         "Nuvio",
         "Anime",
+        "Subtitles",
         "M3U8"
       ]
     },
@@ -699,9 +723,11 @@
         "hi"
       ],
       "category": "general",
-      "maxResolution": "1080p",
+      "maxResolution": "4K",
       "tags": [
         "Nuvio",
+        "4K",
+        "Hindi",
         "M3U8",
         "MP4"
       ]
@@ -733,6 +759,8 @@
       "tags": [
         "Nuvio",
         "Cartoon",
+        "Subtitles",
+        "Hindi",
         "M3U8",
         "MP4"
       ]
@@ -763,6 +791,8 @@
       "tags": [
         "Nuvio",
         "Cartoon",
+        "Subtitles",
+        "Hindi",
         "M3U8",
         "MP4"
       ]
@@ -797,6 +827,7 @@
       "tags": [
         "Nuvio",
         "Regional",
+        "Hindi",
         "MP4"
       ]
     }
