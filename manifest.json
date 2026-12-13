@@ -788,50 +788,6 @@
       ]
     },
     {
-      "id": "redflix",
-      "name": "RedFlix",
-      "description": "RedFlix stream provider",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/redflix.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en"
-      ]
-    },
-    {
-      "id": "kurage",
-      "name": "Kurage",
-      "description": "Kurage.live anime streaming with tRPC API and multi-server proxy support",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "anime",
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/kurage.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://kurage.live/favicon.ico",
-      "contentLanguage": [
-        "ja",
-        "en"
-      ]
-    },
-    {
       "id": "anizone",
       "name": "AniZone",
       "description": "AniZone high-quality anime streaming with multi-audio and soft subtitles",
@@ -939,28 +895,6 @@
       ]
     },
     {
-      "id": "moviesmod",
-      "name": "MoviesMod",
-      "description": "Movie and TV show streams from MoviesMod with multiple quality options",
-      "version": "1.0.1",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/moviesmod.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=moviesmod.farm&sz=128",
-      "contentLanguage": [
-        "en",
-        "hi"
-      ]
-    },
-    {
       "id": "movix-vf",
       "name": "Movix VF",
       "description": "Movix VF stream provider",
@@ -979,28 +913,6 @@
       "logo": "",
       "contentLanguage": [
         "fr"
-      ]
-    },
-    {
-      "id": "playimdb",
-      "name": "PlayIMDb",
-      "description": "PlayIMDb stream provider",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/playimdb.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "en",
-        "hi"
       ]
     },
     {
@@ -1180,28 +1092,6 @@
       ]
     },
     {
-      "id": "multimovies",
-      "name": "MultiMovies",
-      "description": "MultiMovies fast streaming servers with direct embeds and dual audio support",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/multimovies.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=multimovies.garden&sz=128",
-      "contentLanguage": [
-        "en",
-        "hi"
-      ]
-    },
-    {
       "id": "toonstream",
       "name": "ToonStream",
       "description": "ToonStream direct anime and cartoon streaming with Hindi and English dubs",
@@ -1221,81 +1111,6 @@
       "contentLanguage": [
         "en",
         "hi",
-        "ja"
-      ]
-    },
-    {
-      "id": "puretoons",
-      "name": "PureToons",
-      "description": "PureToons Indian cartoon & anime collection in Hindi dubs",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/puretoons.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=puretoons.in&sz=128",
-      "contentLanguage": [
-        "hi",
-        "en"
-      ]
-    },
-    {
-      "id": "einthusan",
-      "name": "Einthusan",
-      "description": "Premium South Asian movies in HD (Hindi, Tamil, Telugu, Malayalam, etc.)",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "movie"
-      ],
-      "filename": "providers/einthusan.js",
-      "enabled": true,
-      "formats": [
-        "mp4"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=einthusan.tv&sz=128",
-      "contentLanguage": [
-        "hi",
-        "ta",
-        "te",
-        "ml",
-        "kn",
-        "bn",
-        "mr",
-        "pa"
-      ]
-    },
-    {
-      "id": "ls2allanimes",
-      "name": "LS2AllAnimes",
-      "description": "Multi-language Anime & Animated Movies in Hindi, Tamil, Telugu, Malayalam, English & Japanese",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "anime",
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/ls2allanimes.js",
-      "enabled": true,
-      "formats": [
-        "mkv",
-        "mp4"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=ls2allanimes.fun&sz=128",
-      "contentLanguage": [
-        "hi",
-        "ta",
-        "te",
-        "ml",
-        "en",
         "ja"
       ]
     },
