@@ -159,66 +159,6 @@
       ]
     },
     {
-      "id": "redflix",
-      "name": "RedFlix",
-      "description": "RedFlix stream provider",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/redflix.js",
-      "enabled": false,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=redflix.biz&sz=128",
-      "contentLanguage": [
-        "en"
-      ],
-      "category": "general",
-      "maxResolution": "1080p",
-      "tags": [
-        "Nuvio",
-        "MP4",
-        "M3U8"
-      ]
-    },
-    {
-      "id": "kurage",
-      "name": "Kurage",
-      "description": "Kurage.live anime streaming with tRPC API and multi-server proxy support",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "anime",
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/kurage.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://kurage.live/favicon.ico",
-      "contentLanguage": [
-        "ja",
-        "en"
-      ],
-      "category": "anime",
-      "maxResolution": "1080p",
-      "tags": [
-        "Nuvio",
-        "Anime",
-        "Subtitles",
-        "MP4",
-        "M3U8"
-      ]
-    },
-    {
       "id": "anizone",
       "name": "AniZone",
       "description": "AniZone high-quality anime streaming with multi-audio and soft subtitles",
@@ -368,37 +308,6 @@
       ]
     },
     {
-      "id": "moviesmod",
-      "name": "MoviesMod",
-      "description": "Movie and TV show streams from MoviesMod with multiple quality options",
-      "version": "1.0.1",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/moviesmod.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=moviesmod.free&sz=128",
-      "contentLanguage": [
-        "en",
-        "hi"
-      ],
-      "category": "general",
-      "maxResolution": "4K",
-      "tags": [
-        "Nuvio",
-        "4K",
-        "Hindi",
-        "MP4",
-        "M3U8"
-      ]
-    },
-    {
       "id": "movix-vf",
       "name": "Movix VF",
       "description": "Movix VF stream provider",
@@ -423,35 +332,6 @@
       "tags": [
         "Nuvio",
         "Regional",
-        "MP4",
-        "M3U8"
-      ]
-    },
-    {
-      "id": "playimdb",
-      "name": "PlayIMDb",
-      "description": "PlayIMDb stream provider",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/playimdb.js",
-      "enabled": false,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=imdb.com&sz=128",
-      "contentLanguage": [
-        "en",
-        "hi"
-      ],
-      "category": "general",
-      "maxResolution": "1080p",
-      "tags": [
-        "Nuvio",
         "MP4",
         "M3U8"
       ]
@@ -702,37 +582,6 @@
       ]
     },
     {
-      "id": "multimovies",
-      "name": "MultiMovies",
-      "description": "MultiMovies fast streaming servers with direct embeds and dual audio support",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/multimovies.js",
-      "enabled": false,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=m1.multimovies.bar&sz=128",
-      "contentLanguage": [
-        "en",
-        "hi"
-      ],
-      "category": "general",
-      "maxResolution": "4K",
-      "tags": [
-        "Nuvio",
-        "4K",
-        "Hindi",
-        "M3U8",
-        "MP4"
-      ]
-    },
-    {
       "id": "toonstream",
       "name": "ToonStream",
       "description": "ToonStream direct anime and cartoon streaming with Hindi and English dubs",
@@ -762,72 +611,6 @@
         "Subtitles",
         "Hindi",
         "M3U8",
-        "MP4"
-      ]
-    },
-    {
-      "id": "puretoons",
-      "name": "PureToons",
-      "description": "PureToons Indian cartoon & anime collection in Hindi dubs",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/puretoons.js",
-      "enabled": true,
-      "formats": [
-        "m3u8",
-        "mp4"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=puretoons.in&sz=128",
-      "contentLanguage": [
-        "hi",
-        "en"
-      ],
-      "category": "anime",
-      "maxResolution": "1080p",
-      "tags": [
-        "Nuvio",
-        "Cartoon",
-        "Subtitles",
-        "Hindi",
-        "M3U8",
-        "MP4"
-      ]
-    },
-    {
-      "id": "einthusan",
-      "name": "Einthusan",
-      "description": "Premium South Asian movies in HD (Hindi, Tamil, Telugu, Malayalam, etc.)",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "movie"
-      ],
-      "filename": "providers/einthusan.js",
-      "enabled": true,
-      "formats": [
-        "mp4"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=einthusan.tv&sz=128",
-      "contentLanguage": [
-        "hi",
-        "ta",
-        "te",
-        "ml",
-        "kn",
-        "bn",
-        "mr",
-        "pa"
-      ],
-      "category": "regional",
-      "maxResolution": "1080p",
-      "tags": [
-        "Nuvio",
-        "Regional",
-        "Hindi",
         "MP4"
       ]
     },
