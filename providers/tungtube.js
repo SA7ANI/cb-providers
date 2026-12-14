@@ -210,7 +210,7 @@ function getStreams(tmdbId, mediaType = "movie", season = 1, episode = 1) {
       const cached = items.filter((x) => x && x.cached && x.info_hash && x.magnet);
       if (cached.length === 0) return [];
 
-      // Pick up to 5 cached torrents prioritizing quality diversity (4K, 1080p, 720p)
+      // Pick up to 3 cached torrents prioritizing quality diversity (4K, 1080p, 720p)
       const picks = [];
       const seenHashes = new Set();
       const buckets = [
@@ -221,11 +221,11 @@ function getStreams(tmdbId, mediaType = "movie", season = 1, episode = 1) {
       ];
       for (const pred of buckets) {
         for (const item of cached) {
-          if (picks.length >= 5) break;
+          if (picks.length >= 3) break;
           if (!seenHashes.has(item.info_hash) && pred(item.title || "")) {
             seenHashes.add(item.info_hash);
             picks.push(item);
-            if (picks.length >= 2 && pred !== buckets[3]) break;
+            break;
           }
         }
       }

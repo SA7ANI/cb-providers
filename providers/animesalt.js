@@ -286,11 +286,17 @@ function getStreams(tmdbId, mediaType = "tv", season = 1, episode = 1) {
               }
             }
             const list = JSON.parse(decodedStr);
-            for (const item of list) {
-              const abyssUrl = item.link;
-              const lang = item.language;
-              const decSources = yield decodeAbyssSources(abyssUrl);
-              for (const ds of decSources) {
+            const decodedBatches = yield Promise.all(
+              list.map((item) =>
+                decodeAbyssSources(item.link).then((decSources) => ({
+                  lang: item.language,
+                  decSources: Array.isArray(decSources) ? decSources : []
+                }))
+              )
+            );
+            for (const batch of decodedBatches) {
+              const lang = batch.lang;
+              for (const ds of batch.decSources) {
                 if (ds.url && !seen.has(ds.url)) {
                   seen.add(ds.url);
                   const sizeStr = ds.size ? ds.size / (1024 * 1024) > 1024 ? (ds.size / (1024 * 1024 * 1024)).toFixed(2) + " GB" : (ds.size / (1024 * 1024)).toFixed(0) + " MB" : "";
