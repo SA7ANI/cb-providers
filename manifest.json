@@ -769,6 +769,42 @@
         "Hindi",
         "M3U8"
       ]
+    },
+    {
+      "id": "animesky",
+      "name": "AnimeSky",
+      "description": "AnimeSky multi-language anime streaming (Hindi, Tamil, Telugu, Malayalam, English, Japanese)",
+      "version": "1.0.0",
+      "author": "Chole Bhature",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/animesky.js",
+      "enabled": true,
+      "formats": [
+        "mp4",
+        "m3u8"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=animesky.app&sz=128",
+      "contentLanguage": [
+        "hi",
+        "ta",
+        "te",
+        "ml",
+        "en",
+        "ja"
+      ],
+      "category": "anime",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "Anime",
+        "Subtitles",
+        "Hindi",
+        "MP4",
+        "M3U8"
+      ]
     }
   ],
   "scrapers": [
@@ -1362,6 +1398,42 @@
         "Nuvio",
         "4K",
         "Hindi",
+        "M3U8"
+      ]
+    },
+    {
+      "id": "animesky",
+      "name": "AnimeSky",
+      "description": "AnimeSky multi-language anime streaming (Hindi, Tamil, Telugu, Malayalam, English, Japanese)",
+      "version": "1.0.0",
+      "author": "Chole Bhature",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/animesky.js",
+      "enabled": true,
+      "formats": [
+        "mp4",
+        "m3u8"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=animesky.app&sz=128",
+      "contentLanguage": [
+        "hi",
+        "ta",
+        "te",
+        "ml",
+        "en",
+        "ja"
+      ],
+      "category": "anime",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "Anime",
+        "Subtitles",
+        "Hindi",
+        "MP4",
         "M3U8"
       ]
     }
