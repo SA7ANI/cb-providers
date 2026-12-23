@@ -831,6 +831,35 @@
         "Hindi",
         "M3U8"
       ]
+    },
+    {
+      "id": "reanime",
+      "name": "Reanime",
+      "description": "Reanime anime streaming with FlixCloud HLS decryption",
+      "version": "1.1.0",
+      "author": "Chole Bhature",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/reanime.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=reanime.cz&sz=128",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ],
+      "category": "anime",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "Anime",
+        "Subtitles",
+        "M3U8"
+      ]
     }
   ],
   "scrapers": [
@@ -1495,6 +1524,35 @@
         "Nuvio",
         "4K",
         "Hindi",
+        "M3U8"
+      ]
+    },
+    {
+      "id": "reanime",
+      "name": "Reanime",
+      "description": "Reanime anime streaming with FlixCloud HLS decryption",
+      "version": "1.1.0",
+      "author": "Chole Bhature",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/reanime.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=reanime.cz&sz=128",
+      "contentLanguage": [
+        "ja",
+        "en"
+      ],
+      "category": "anime",
+      "maxResolution": "1080p",
+      "tags": [
+        "Nuvio",
+        "Anime",
+        "Subtitles",
         "M3U8"
       ]
     }
