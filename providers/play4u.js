@@ -226,6 +226,40 @@ async function getStreams(tmdbId, mediaType = "movie", season = 1, episode = 1) 
     if (!playData || !Array.isArray(playData.streams) || playData.streams.length === 0) {
       return [];
     }
+    if (playData.k && !playData.streams.some((s) => s && (s.m3u8_url || s.m3u8_path))) {
+      try {
+        const scripts = [...html.matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
+        const decScript = scripts.find((sc) => sc.includes("_0x") && sc.length > 5000);
+        if (decScript) {
+          const idx = decScript.indexOf("function _0x");
+          const code = idx !== -1 ? decScript.slice(idx) : decScript;
+          const win = {
+            __PA_REQUIRE_REFERRER__: false,
+            __PA_DEV_OK__: false,
+            __PA_SEAL_KEY__: sealKey,
+            __PA_PLAY__: playData,
+            location: { hostname: new URL(BASE_URL).hostname, origin: BASE_URL, href: targetUrl },
+            document: { referrer: `${BASE_URL}/`, querySelector: () => null, documentElement: {} },
+          };
+          win.window = win;
+          win.self = win;
+          win.top = win;
+          const fn = new Function("window", "self", "top", "location", "document", "navigator", code);
+          fn(win, win, win, win.location, win.document, { userAgent: HEADERS["User-Agent"] });
+          for (let w = 0; w < 20; w++) {
+            if (playData.streams.some((s) => s && (s.m3u8_url || s.m3u8_path))) break;
+            await new Promise((r) => setTimeout(r, 25));
+          }
+          if (typeof win.__PA_UNSEAL__ === "function") {
+            for (const s of playData.streams) {
+              if (s && s.m3u8_url) {
+                try { s.m3u8_url = String(win.__PA_UNSEAL__(s.m3u8_url) || s.m3u8_url); } catch (_) {}
+              }
+            }
+          }
+        }
+      } catch (_) {}
+    }
     const itemMeta = playData.movie || playData.item || {};
     const title = meta.title || itemMeta.show_title || itemMeta.title || "Stream";
     const year = meta.year || (itemMeta.release_date ? String(itemMeta.release_date).split("-")[0] : "");

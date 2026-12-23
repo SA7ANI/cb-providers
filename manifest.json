@@ -426,38 +426,6 @@
       ]
     },
     {
-      "id": "reanime",
-      "name": "Reanime",
-      "description": "Reanime stream provider",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "anime",
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/reanime.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=reanime.to&sz=128",
-      "contentLanguage": [
-        "ja",
-        "en"
-      ],
-      "category": "anime",
-      "maxResolution": "1080p",
-      "tags": [
-        "Nuvio",
-        "Anime",
-        "Subtitles",
-        "MP4",
-        "M3U8"
-      ]
-    },
-    {
       "id": "animeworld",
       "name": "AnimeWorld",
       "description": "AnimeWorld stream provider",
@@ -612,36 +580,6 @@
         "Hindi",
         "M3U8",
         "MP4"
-      ]
-    },
-    {
-      "id": "hdplay4u",
-      "name": "HDPlay4u",
-      "description": "Direct HLS streams for Movies & TV Series from HDPlay4u",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/hdplay4u.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=hdplay4u.tv&sz=128",
-      "contentLanguage": [
-        "en",
-        "hi"
-      ],
-      "category": "general",
-      "maxResolution": "4K",
-      "tags": [
-        "Nuvio",
-        "4K",
-        "Hindi",
-        "English",
-        "M3U8"
       ]
     },
     {
@@ -835,36 +773,6 @@
         "4K",
         "Hindi",
         "M3U8"
-      ]
-    },
-    {
-      "id": "tungtube",
-      "name": "TungTube",
-      "description": "TungTube cached 4K/1080p direct MKV/MP4 streaming for movies & series",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/tungtube.js",
-      "enabled": true,
-      "formats": [
-        "mkv",
-        "mp4"
-      ],
-      "logo": "https://media.tung.download/static/icon-192.png",
-      "contentLanguage": [
-        "en",
-        "hi"
-      ],
-      "category": "general",
-      "maxResolution": "4K",
-      "tags": [
-        "Nuvio",
-        "4K",
-        "MKV",
-        "MP4"
       ]
     },
     {
@@ -1198,29 +1106,6 @@
       ]
     },
     {
-      "id": "reanime",
-      "name": "Reanime",
-      "description": "Reanime stream provider",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "anime",
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/reanime.js",
-      "enabled": true,
-      "formats": [
-        "mp4",
-        "m3u8"
-      ],
-      "logo": "",
-      "contentLanguage": [
-        "ja",
-        "en"
-      ]
-    },
-    {
       "id": "animeworld",
       "name": "AnimeWorld",
       "description": "AnimeWorld stream provider",
@@ -1330,36 +1215,6 @@
         "en",
         "hi",
         "ja"
-      ]
-    },
-    {
-      "id": "hdplay4u",
-      "name": "HDPlay4u",
-      "description": "Direct HLS streams for Movies & TV Series from HDPlay4u",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/hdplay4u.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=hdplay4u.tv&sz=128",
-      "contentLanguage": [
-        "en",
-        "hi"
-      ],
-      "category": "general",
-      "maxResolution": "4K",
-      "tags": [
-        "Nuvio",
-        "4K",
-        "Hindi",
-        "English",
-        "M3U8"
       ]
     },
     {
@@ -1553,36 +1408,6 @@
         "4K",
         "Hindi",
         "M3U8"
-      ]
-    },
-    {
-      "id": "tungtube",
-      "name": "TungTube",
-      "description": "TungTube cached 4K/1080p direct MKV/MP4 streaming for movies & series",
-      "version": "1.0.0",
-      "author": "Chole Bhature",
-      "supportedTypes": [
-        "movie",
-        "tv"
-      ],
-      "filename": "providers/tungtube.js",
-      "enabled": true,
-      "formats": [
-        "mkv",
-        "mp4"
-      ],
-      "logo": "https://media.tung.download/static/icon-192.png",
-      "contentLanguage": [
-        "en",
-        "hi"
-      ],
-      "category": "general",
-      "maxResolution": "4K",
-      "tags": [
-        "Nuvio",
-        "4K",
-        "MKV",
-        "MP4"
       ]
     },
     {
