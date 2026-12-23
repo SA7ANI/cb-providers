@@ -860,6 +860,65 @@
         "Subtitles",
         "M3U8"
       ]
+    },
+    {
+      "id": "kickassanime",
+      "name": "KickAssAnime",
+      "description": "KickAssAnime direct HLS streams (Sub & Dub)",
+      "version": "1.0.0",
+      "author": "CB-Providers",
+      "supportedTypes": [
+        "anime",
+        "tv",
+        "movie"
+      ],
+      "filename": "providers/kickassanime.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://kaa.al/favicon.ico",
+      "contentLanguage": [
+        "en",
+        "ja"
+      ],
+      "category": "anime",
+      "maxResolution": "1080p",
+      "tags": [
+        "Anime",
+        "HLS",
+        "1080p",
+        "Subtitles"
+      ]
+    },
+    {
+      "id": "meowtv",
+      "name": "MeowTV",
+      "description": "MeowTV multi-server Movie & TV streaming provider",
+      "version": "1.0.58",
+      "author": "CB-Providers",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/meowtv.js",
+      "enabled": true,
+      "formats": [
+        "mp4",
+        "m3u8"
+      ],
+      "logo": "https://raw.githubusercontent.com/niakw/NiakVIO/main/assets/providers/96x96/meowtv.webp",
+      "contentLanguage": [
+        "en"
+      ],
+      "category": "general",
+      "maxResolution": "1080p",
+      "tags": [
+        "Mainstream",
+        "1080p",
+        "HLS",
+        "MP4"
+      ]
     }
   ],
   "scrapers": [
@@ -1554,6 +1613,65 @@
         "Anime",
         "Subtitles",
         "M3U8"
+      ]
+    },
+    {
+      "id": "kickassanime",
+      "name": "KickAssAnime",
+      "description": "KickAssAnime direct HLS streams (Sub & Dub)",
+      "version": "1.0.0",
+      "author": "CB-Providers",
+      "supportedTypes": [
+        "anime",
+        "tv",
+        "movie"
+      ],
+      "filename": "providers/kickassanime.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://kaa.al/favicon.ico",
+      "contentLanguage": [
+        "en",
+        "ja"
+      ],
+      "category": "anime",
+      "maxResolution": "1080p",
+      "tags": [
+        "Anime",
+        "HLS",
+        "1080p",
+        "Subtitles"
+      ]
+    },
+    {
+      "id": "meowtv",
+      "name": "MeowTV",
+      "description": "MeowTV multi-server Movie & TV streaming provider",
+      "version": "1.0.58",
+      "author": "CB-Providers",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/meowtv.js",
+      "enabled": true,
+      "formats": [
+        "mp4",
+        "m3u8"
+      ],
+      "logo": "https://raw.githubusercontent.com/niakw/NiakVIO/main/assets/providers/96x96/meowtv.webp",
+      "contentLanguage": [
+        "en"
+      ],
+      "category": "general",
+      "maxResolution": "1080p",
+      "tags": [
+        "Mainstream",
+        "1080p",
+        "HLS",
+        "MP4"
       ]
     }
   ],
